@@ -90,10 +90,9 @@ def automatizar_rms():
     pyautogui.write(data_formatada, interval=0.1)  
     time.sleep(1)
 
-    print("Clicando em OK")
-    pyautogui.click(x=721, y=399)  
+    # print("Clicando em OK")
+    # pyautogui.click(x=721, y=399)  
 
-    print("--- Automação concluída com sucesso! ---")
 
 
 if __name__ == "__main__":

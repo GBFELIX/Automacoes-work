@@ -10,7 +10,6 @@ import numpy as np
 pyautogui.FAILSAFE = True
 
 def obter_caminho_recurso(caminho_relativo):
-    """ Retorna o caminho correto para arquivos de mídia, funcionando no script puro ou dentro do .exe compilado """
     try:
         # Pasta temporária criada pelo PyInstaller em tempo de execução
         base_path = sys._MEIPASS
@@ -113,14 +112,31 @@ def automatizar_rms():
     pyautogui.click(x=405, y=213)
 
     pyautogui.click(x=407, y=244)
-    # pyautogui.click()
-    # pyautogui.click()
-    # pyautogui.click()
-    # pyautogui.click()
-    # pyautogui.click()
-
     
+    pyautogui.click(x=263, y=259)
+    
+    pyautogui.press('up', presses=40)
+    pyautogui.press('down', presses=10)
+    time.sleep(1)
 
-# Executa a função caso o script seja chamado diretamente
+    pyautogui.click(x=205, y=353)
+    time.sleep(2)
+
+    pyautogui.click(x=205, y=353)
+    time.sleep(2)
+
+    pyautogui.click(x=205, y=353)
+    time.sleep(1)
+
+    pyautogui.tripleClick(x=1170, y=596)
+    time.sleep(1)
+
+    pyautogui.click(x=205, y=410)
+    time.sleep(1)
+
+    pyautogui.doubleClick(x=1168, y=321)
+    time.sleep(1)
+
+
 if __name__ == "__main__":
     automatizar_rms()

@@ -1,6 +1,7 @@
 import os
 import shutil
 from datetime import datetime
+import time
 
 # --- CONFIGURAÇÕES DE DIRETÓRIOS ---
 # Base do caminho para as vendas (será completado pelo loop de 1 a 14)
@@ -8,6 +9,7 @@ from datetime import datetime
 CAMINHO_BASE_VENDA = r'X:\VENDA' 
 CAMINHO_DESTINO_TAREFA1 = r'V:\CARGAS LOJAS VB\Promoções'
 CAMINHO_DESTINO2_TAREFA1 = r'N:\\'
+CAMINHO_DESTINO3_TAREFA1 = r'V:\CARGAS LOJAS VB\Promoções\BKP'
 
 CAMINHO_ORIGEM_TAREFA2 = r'W:\\'
 CAMINHO_DESTINO_ATUAL = r'V:\CARGAS LOJAS VB\CARGA_DIA_ATUAL'
@@ -39,6 +41,8 @@ def limpar_pasta(pasta):
 def rodar_tarefa_1():
     hoje = datetime.now()
     nome_exato_cmp = f"CMP{hoje.strftime('%d%m')}.txt"
+    # Cria o nome temporário para o envio (ex: CMP2205.tmp)
+    nome_temporario_cmp = f"CMP{hoje.strftime('%d%m')}.tmp" 
     encontrou = False
     
     print(f"\n--- Iniciando Tarefa 1 (Busca Automática Venda 1-14) ---")
@@ -55,9 +59,14 @@ def rodar_tarefa_1():
             encontrou = True
             
             caminho_local = os.path.join(CAMINHO_DESTINO_TAREFA1, nome_exato_cmp)
-            caminho_servidor = os.path.join(CAMINHO_DESTINO2_TAREFA1, nome_exato_cmp)
             
-            # Preserva o original e copia para promoções
+            # Ajuste nos caminhos do servidor:
+            # 1. Caminho final onde o servidor espera o .txt
+            caminho_servidor_final = os.path.join(CAMINHO_DESTINO2_TAREFA1, nome_exato_cmp)
+            # 2. Caminho temporário usando a extensão .tmp para a cópia inicial
+            caminho_servidor_tmp = os.path.join(CAMINHO_DESTINO3_TAREFA1, nome_temporario_cmp)
+            
+            # Preserva o original e copia para promoções localmente
             shutil.copy(caminho_origem, caminho_local)
 
             with open(caminho_local, 'r', encoding='latin-1') as f:
@@ -68,9 +77,17 @@ def rodar_tarefa_1():
             with open(caminho_local, 'w', encoding='latin-1') as f:
                 f.write(novo_conteudo)
 
-            shutil.copy(caminho_local, caminho_servidor)
-            print(f"Sucesso: {nome_exato_cmp} processado e enviado para N:\\")
-             #break
+            shutil.copy(caminho_local, caminho_servidor_tmp)
+            time.sleep(0.5) 
+
+            # Renomeia o arquivo dentro do servidor de .tmp de volta para .txt
+            if os.path.exists(caminho_servidor_tmp):
+                shutil.copy(caminho_servidor_tmp, caminho_servidor_final)
+                print(f"Sucesso: {nome_exato_cmp} enviado como temporário e alterado de volta para .txt no servidor.")
+            else:
+                print(f"Erro: Falha ao encontrar o arquivo temporário no servidor para renomear.")
+                
+            #break
             
     if not encontrou:
         print(f"\nErro: O arquivo {nome_exato_cmp} não foi localizado em nenhuma das 14 pastas de venda.")
